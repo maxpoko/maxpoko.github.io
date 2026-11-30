@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Max Pokorny</title>
+<meta name="description" content="Max Pokorny, Android Software Engineer at Jaguar Land Rover. Kotlin, Jetpack Compose, in-vehicle apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* Layout: instrument cluster. Name left, a dial of the career on the right; below, the playable game, then work as spec rows. */
+:root{
+  /* LingoLuck palette (ui/theme/Color.kt): DarkBackground, DarkSurface, SurfaceVariant, Purple, NeonPink, Gold */
+  --paper:#1A1A2E;
+  --panel:#16213E;
+  --panel-2:#1E2A45;
+  --ink:#FFFFFF;
+  --muted:#BBBBCC;
+  --rule:#533483;
+  --accent:#E94560;
+  --signal:#D4A017;
+  --ok:#4CC38A;
+  --screen:#16213E;
+  --screen-fg:#FFFFFF;
+  --screen-dim:#BBBBCC;
+  --shadow:#000000;
+  --display:"Press Start 2P",ui-monospace,monospace;
+  --body:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --wrap:1120px;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:var(--wrap);margin-inline:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.label{font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 15px/1 var(--display);font-stretch:125%;letter-spacing:.02em}
+.mark svg{width:30px;height:30px;flex:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+@media (max-width:620px){nav ul li:not(:last-child){display:none}}
+
+section{padding-block:72px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.sec-head h2{font-size:clamp(28px,4vw,40px);font-weight:800;font-stretch:118%;letter-spacing:-.01em}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-block:56px 64px}
+.hero > *{min-width:0}
+.hero h1{font-size:clamp(52px,9vw,112px);line-height:.88;font-weight:900;font-stretch:125%;letter-spacing:-.02em;margin-top:18px}
+.hero h1 span{display:block;color:var(--accent)}
+.hero .role{font:600 clamp(18px,2.2vw,22px)/1.35 var(--display);font-stretch:110%;margin-top:22px}
+.hero p.lede{color:var(--muted);max-width:52ch;margin:14px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font:600 15px/1 var(--body);text-decoration:none;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.cover{position:relative;width:100%;max-width:520px;justify-self:end;display:flex;flex-direction:column;gap:16px}
+.cover canvas{width:100%;height:auto;aspect-ratio:1/1;max-width:100%;display:block}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;font:400 9px/1.6 var(--display);color:var(--ink)}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{width:14px;height:14px;box-shadow:2px 2px 0 var(--shadow);flex:none}
+.key em{font:400 12px/1 var(--mono);font-style:normal;color:var(--muted)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.cover{justify-self:center;max-width:420px}}
+
+/* showreel */
+.unit{background:var(--screen);color:var(--screen-fg);border-radius:22px;padding:14px;box-shadow:0 30px 60px -30px rgba(10,20,40,.45)}
+.screen{position:relative;aspect-ratio:16/8;max-width:100%;border-radius:12px;overflow:hidden;background:
+  radial-gradient(120% 90% at 85% 0%,rgba(131,153,255,.18),transparent 60%),#0B0E13}
+.scene{position:absolute;inset:0;padding:clamp(16px,3.5vw,40px);display:grid;opacity:0;transition:opacity .5s ease,transform .5s ease;transform:translateY(8px)}
+.scene.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.scene{transition:none}}
+.scene .tag{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--screen-dim)}
+.scene h3{font-size:clamp(18px,2.6vw,30px);font-weight:800;font-stretch:115%;margin:8px 0 0;color:var(--screen-fg)}
+.reel-bar{display:flex;align-items:center;gap:12px;padding:14px 4px 4px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+.chip{font:500 12px/1 var(--mono);padding:8px 10px;border-radius:999px;border:1px solid #2A303A;background:transparent;color:var(--screen-dim);cursor:pointer;position:relative;overflow:hidden}
+.chip[aria-selected="true"]{color:#fff;border-color:#8399FF}
+.chip .fill{position:absolute;left:0;bottom:0;height:2px;background:#8399FF;width:0}
+.play{font:600 12px/1 var(--mono);padding:8px 12px;border-radius:999px;border:1px solid #2A303A;background:#161A20;color:var(--screen-fg);cursor:pointer}
+.note{margin-top:12px;font-size:13px;color:var(--muted)}
+
+/* scene: vehicle health */
+.vh{grid-template-columns:1fr 1.2fr;gap:4%;align-items:center}
+.car{position:relative;aspect-ratio:1/1.45;max-height:100%;justify-self:center;width:min(100%,180px)}
+.car .body{position:absolute;inset:8% 16%;border:2px solid #3A4352;border-radius:34% 34% 26% 26%/18% 18% 12% 12%}
+.car .tyre{position:absolute;font:500 clamp(10px,1.3vw,13px)/1 var(--mono);color:var(--screen-fg)}
+.car .tyre b{display:block;font-weight:500;font-size:.8em;color:var(--screen-dim);margin-bottom:3px}
+.t1{left:0;top:16%}.t2{right:0;top:16%;text-align:right}.t3{left:0;bottom:12%}.t4{right:0;bottom:12%;text-align:right}
+.car .low{color:#F0A548}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ro{border:1px solid #232934;border-radius:10px;padding:10px 12px}
+.ro span{display:block;font:500 10px/1.2 var(--mono);color:var(--screen-dim);letter-spacing:.06em;text-transform:uppercase}
+.ro strong{font:700 clamp(15px,2vw,22px)/1.3 var(--display);font-stretch:110%;font-variant-numeric:tabular-nums}
+.ro .bar{height:4px;background:#232934;border-radius:4px;margin-top:6px;overflow:hidden}
+.ro .bar i{display:block;height:100%;background:#4CC38A}
+
+/* scene: lingoluck */
+.ll{grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.card{background:#F2EBDD;color:#1E1A14;border-radius:14px;padding:clamp(14px,2.5vw,26px);transform:rotate(-2.5deg);box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
+.card .w{font:800 clamp(22px,3.6vw,40px)/1 var(--display);font-stretch:115%}
+.card .g{font:500 12px/1 var(--mono);color:#7A6E5A;margin-top:8px}
+.answer{font:500 clamp(13px,1.6vw,16px)/1.5 var(--mono)}
+.answer .in{border:1px solid #2A303A;border-radius:8px;padding:10px 12px;margin:10px 0}
+.answer .ok{color:#4CC38A}
+.answer .dim{color:var(--screen-dim)}
+
+/* scene: LingoLuck, in the app's own pixel theme */
+.px{background:#1A1A2E}
+.px h3{font-family:"Press Start 2P",var(--mono);font-size:clamp(11px,1.5vw,16px);line-height:1.5;color:#FFFFFF}
+.px-hud{display:flex;gap:14px;flex-wrap:wrap;font:400 clamp(8px,1vw,10px)/1.6 "Press Start 2P",var(--mono);color:#BBBBCC}
+.px-hud b{color:#D4A017;font-weight:400}
+.px-hand{display:flex;gap:12px;margin:16px 0}
+.px-card{position:relative;flex:1;max-width:150px;aspect-ratio:5/7;background:#16213E;border:3px solid #533483;box-shadow:4px 4px 0 #000;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:8px}
+.px-card .cat{position:absolute;top:8px;left:8px;font:400 7px/1 "Press Start 2P",var(--mono);color:#BBBBCC}
+.px-card .val{position:absolute;bottom:8px;right:8px;font:400 clamp(10px,1.3vw,14px)/1 "Press Start 2P",var(--mono);color:#D4A017}
+.px-card .es{font:400 clamp(9px,1.25vw,13px)/1.3 "Press Start 2P",var(--mono);color:#fff;text-align:center;overflow-wrap:anywhere}
+.px-card .en{font:500 12px/1 var(--mono);color:#BBBBCC}
+.px-card .en.ok{color:#4CC38A}
+.px-card + .px-card{border-color:#E94560}
+.px-btns{display:flex;gap:10px;flex-wrap:wrap}
+.px-btns span{font:400 clamp(8px,1vw,10px)/1 "Press Start 2P",var(--mono);padding:10px 12px;border:2px solid #E94560;color:#E94560;box-shadow:3px 3px 0 #000}
+.px-btns span + span{border-color:#BBBBCC;color:#BBBBCC}
+.answer .close{color:#D4A017}
+@media (max-width:640px){.px-hand{margin:10px 0}.px-card{max-width:110px}}
+
+/* scene: booking */
+.bk{grid-template-rows:auto 1fr;gap:4%}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px}
+.day{border:1px solid #232934;border-radius:10px;padding:8px;text-align:center;font:500 clamp(10px,1.3vw,13px)/1.3 var(--mono);color:var(--screen-dim)}
+.day b{display:block;font:800 clamp(16px,2.4vw,26px)/1.1 var(--display);color:var(--screen-fg)}
+.day.sel{border-color:#8399FF;background:rgba(131,153,255,.12)}
+.slots{display:flex;gap:8px;flex-wrap:wrap;align-content:start}
+.slot{border:1px solid #232934;border-radius:999px;padding:8px 14px;font:500 clamp(11px,1.4vw,14px)/1 var(--mono)}
+.slot.sel{background:#8399FF;color:#0B0E13;border-color:#8399FF}
+.slot.off{opacity:.35;text-decoration:line-through}
+
+/* scene: pipeline */
+.pl{align-content:center;gap:5%}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stage{border:1px solid #232934;border-radius:10px;padding:12px;font:500 clamp(10px,1.3vw,13px)/1.4 var(--mono);color:var(--screen-dim)}
+.stage b{display:block;font:700 clamp(13px,1.8vw,18px)/1.2 var(--display);font-stretch:110%;color:var(--screen-fg);margin-bottom:4px}
+.stage .st{color:#4CC38A}
+.log{font:400 clamp(10px,1.3vw,13px)/1.6 var(--mono);color:var(--screen-dim);border-top:1px solid #232934;padding-top:12px}
+.log .ok{color:#4CC38A}
+
+@media (max-width:640px){
+  .screen{aspect-ratio:4/5}
+  .vh,.ll{grid-template-columns:1fr;align-content:center}
+  .car{width:120px}
+  .stages{grid-template-columns:1fr 1fr}
+  .days{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+}
+
+/* work */
+.work{display:grid;gap:0;border-top:1px solid var(--rule)}
+.job{display:grid;grid-template-columns:200px 1fr 220px;gap:32px;padding-block:32px;border-bottom:1px solid var(--rule)}
+.job > *{min-width:0}
+.job .meta{display:flex;flex-direction:column;gap:6px}
+.job .meta .yr{font:500 13px/1.3 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.job h3{font-size:clamp(22px,2.8vw,30px);font-weight:800;font-stretch:115%;line-height:1.1}
+.job p{margin:10px 0 0;max-width:62ch;color:var(--muted)}
+.job ul{margin:12px 0 0;padding-left:18px;max-width:62ch}
+.job li{margin-top:4px}
+.figure{border-left:2px solid var(--accent);padding-left:16px;align-self:start}
+.figure strong{display:block;font:900 clamp(34px,4vw,48px)/1 var(--display);font-stretch:120%;color:var(--accent);font-variant-numeric:tabular-nums}
+.figure span{font-size:14px;color:var(--muted)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.stack span{font:500 12px/1 var(--mono);padding:6px 8px;border:1px solid var(--rule);border-radius:6px;color:var(--muted)}
+@media (max-width:860px){.job{grid-template-columns:1fr;gap:14px}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about > *{min-width:0}
+.about p{max-width:60ch;margin:0 0 14px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;vertical-align:top;padding:12px 16px 12px 0;width:34%;font-weight:500}
+.spec td{padding:12px 0;border-bottom:1px solid var(--rule)}
+.spec tr th{border-bottom:1px solid var(--rule)}
+@media (max-width:820px){.about{grid-template-columns:1fr;gap:32px}}
+
+/* contact */
+.contact{display:grid;gap:24px}
+.contact h2{font-size:clamp(34px,6vw,72px);font-weight:900;font-stretch:125%;line-height:.95;letter-spacing:-.02em}
+.email{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.email code{font:500 clamp(18px,3vw,28px)/1.2 var(--mono);user-select:all;overflow-wrap:anywhere;color:var(--accent)}
+.links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+footer{padding-block:28px 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ===== Pixel skin: the whole page dressed as LingoLuck ===== */
+body{font-size:15px;line-height:1.7;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(187,187,204,.07) 1px,transparent 1.2px);background-size:16px 16px}
+::selection{background:var(--accent);color:var(--paper)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:0}
+h1,h2,h3{font-weight:400;font-stretch:normal;letter-spacing:0}
+.label{font:400 9px/1.6 var(--display);letter-spacing:.04em;color:var(--muted)}
+
+nav{background:var(--panel);border-bottom:4px solid var(--rule);backdrop-filter:none}
+.mark{font:400 12px/1 var(--display);letter-spacing:0;color:var(--accent);text-shadow:2px 2px 0 var(--shadow)}
+.mark{gap:14px}
+.logo-card{flex:none;width:26px;height:34px;display:grid;place-items:center;background:var(--paper);border:3px solid var(--accent);
+  box-shadow:3px 3px 0 var(--shadow);transform:rotate(-8deg);transition:transform .15s steps(2)}
+.logo-card b{font:400 8px/1 var(--display);color:var(--signal);text-shadow:none;font-weight:400}
+.mark:hover .logo-card{transform:rotate(0deg) translateY(-2px)}
+nav ul{font:400 9px/1 var(--display)}
+nav ul a{color:var(--muted)}
+nav ul a:hover{color:var(--signal)}
+
+section{border-bottom:4px dashed var(--rule)}
+.sec-head h2{font-size:clamp(16px,2.6vw,24px);line-height:1.4;color:var(--ink);text-shadow:3px 3px 0 var(--shadow)}
+
+.hero h1{font-size:clamp(30px,6.2vw,68px);line-height:1.15;letter-spacing:0;text-shadow:5px 5px 0 var(--shadow)}
+.hero h1 span{color:var(--accent);margin-top:.15em}
+.hero .role{font:500 clamp(16px,2vw,19px)/1.5 var(--body);color:var(--ink)}
+.hero p.lede{color:var(--muted)}
+
+.btn{border-radius:0;border:3px solid var(--muted);color:var(--muted);background:var(--paper);
+  font:400 10px/1.2 var(--display);padding:14px 16px;box-shadow:4px 4px 0 var(--shadow)}
+.btn:hover{border-color:var(--signal);color:var(--signal)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn.primary:hover{background:var(--signal);border-color:var(--signal);color:var(--paper)}
+
+.unit{border-radius:0;border:4px solid var(--rule);background:var(--panel);box-shadow:8px 8px 0 var(--shadow)}
+.screen{border-radius:0;border:3px solid var(--shadow);background:#1A1A2E;aspect-ratio:16/6.5}
+@media (max-width:640px){.screen{aspect-ratio:4/5}}
+.scene h3{font-size:clamp(11px,1.6vw,17px);line-height:1.6}
+.scene .tag{font:400 8px/1.6 var(--display);color:var(--muted)}
+.chip{border-radius:0;font:400 8px/1.2 var(--display);border:2px solid var(--rule);color:var(--muted)}
+.chip[aria-selected="true"]{border-color:var(--accent);color:var(--ink)}
+.chip .fill{background:var(--accent);height:3px}
+.play{border-radius:0;font:400 8px/1.2 var(--display);border:2px solid var(--muted);background:var(--paper);box-shadow:3px 3px 0 var(--shadow)}
+.ro,.day,.stage,.slot{border-radius:0;border:2px solid var(--rule)}
+.ro strong{font:400 clamp(10px,1.4vw,14px)/1.8 var(--display)}
+.ro .bar{border-radius:0}
+.ro .bar i{background:var(--ok)}
+.day b{font:400 clamp(11px,1.6vw,16px)/1.8 var(--display)}
+.day.sel{border-color:var(--accent);background:rgba(233,69,96,.14)}
+.slot.sel{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.stage b{font:400 clamp(9px,1.2vw,12px)/1.6 var(--display)}
+.car .body{border:3px solid var(--rule);border-radius:28% 28% 20% 20%/14% 14% 10% 10%}
+.car .low{color:var(--signal)}
+.answer .in{border-radius:0;border:2px solid var(--muted)}
+.note{color:var(--muted)}
+
+.work{border-top:0;gap:20px}
+.job{background:var(--panel);border:3px solid var(--rule);box-shadow:6px 6px 0 var(--shadow);padding:28px}
+.job h3{font-size:clamp(13px,1.8vw,18px);line-height:1.6;color:var(--ink)}
+.job .meta .yr{color:var(--signal)}
+.job p{color:var(--muted)}
+.job li::marker{color:var(--accent)}
+.figure{border-left:4px solid var(--signal)}
+.figure strong{font:400 clamp(18px,2.6vw,28px)/1.3 var(--display);color:var(--signal);text-shadow:3px 3px 0 var(--shadow);margin-bottom:8px}
+.figure span{color:var(--muted)}
+.stack span{border-radius:0;border:2px solid var(--rule);color:var(--ink);background:var(--panel-2)}
+
+.spec{font-size:14px}
+.spec th{font:400 8px/1.8 var(--display);color:var(--signal)}
+.spec td,.spec tr th{border-bottom:2px dashed var(--rule)}
+
+.contact h2{font-size:clamp(18px,3.8vw,38px);line-height:1.5;letter-spacing:0;text-shadow:4px 4px 0 var(--shadow)}
+.email code{color:var(--signal);font-size:clamp(15px,2.6vw,24px)}
+.links a{color:var(--accent);font:400 9px/1.6 var(--display);text-decoration:none}
+.links a:hover{color:var(--signal)}
+footer{font:400 8px/1.8 var(--display);color:var(--muted)}
+@media (max-width:860px){.job{padding:20px}}
+
+/* hero hand of cards */
+.hand{margin:0;justify-self:end;width:100%;max-width:520px;background:var(--panel);border:4px solid var(--rule);box-shadow:8px 8px 0 var(--shadow);
+  padding:18px 18px 22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.hand-top,.hand-score{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:400 9px/1.6 var(--display);color:var(--muted)}
+.fan{display:flex;justify-content:center;padding:14px 0 26px;--w:clamp(78px,21vw,128px)}
+.hc{position:relative;flex:none;width:var(--w);aspect-ratio:5/7;margin-inline:calc(var(--w) * -0.12);background:var(--paper);border:4px solid var(--rule);
+  box-shadow:6px 6px 0 var(--shadow);transform:translateY(var(--y)) rotate(var(--r));transform-origin:50% 120%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 6px;text-align:center;
+  transition:transform .18s steps(3)}
+.hc:hover{transform:translateY(calc(var(--y) - 14px)) rotate(var(--r));z-index:2}
+.hc-cat{position:absolute;bottom:9px;left:8px;font:400 6px/1 var(--display);color:var(--muted)}
+.hc-role{font:400 clamp(8px,1.9vw,12px)/1.5 var(--display);color:var(--ink);overflow-wrap:anywhere}
+.hc-sub{font:500 clamp(9px,1.6vw,11px)/1.3 var(--mono);color:var(--muted)}
+.hc-yr{position:absolute;top:8px;left:8px;font:400 clamp(7px,1.3vw,10px)/1 var(--display);color:var(--signal)}
+.hc.gold{border-color:var(--signal)}
+.hc-role.long{font-size:clamp(7px,1.45vw,10px);hyphens:manual}
+.hc.pink{border-color:var(--accent);background:var(--panel-2)}
+.hc.pink .hc-role{color:var(--accent)}
+.hc.edu{border-color:var(--muted)}
+.hc.edu .hc-yr{color:var(--ink)}
+.hand-score b{font-weight:400;font-size:clamp(14px,2.4vw,20px);color:var(--signal);text-shadow:3px 3px 0 var(--shadow);margin-right:6px}
+.hand-score span{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;color:var(--ink)}
+.hand-score .now{color:var(--accent)}
+@keyframes deal{from{transform:translate(160px,-60px) rotate(30deg)}}
+@media (prefers-reduced-motion:no-preference){.hc{animation:deal .5s steps(6) backwards}.hc:nth-child(2){animation-delay:.12s}.hc:nth-child(3){animation-delay:.24s}.hc:nth-child(4){animation-delay:.36s}}
+@media (max-width:820px){.hand{justify-self:center}}
+</style>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Max Pokorny, back to top">
+      <span class="logo-card" aria-hidden="true"><b>MP</b></span>
+      MAX POKORNY
+    </a>
+    <ul>
+      <li><a href="#play">Play</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+  <header class="hero">
+    <div>
+      <div class="label">Android Software Engineer · Manchester, UK</div>
+      <h1>Max <span>Pokorny</span></h1>
+      <div class="role">I build the Android apps that run inside Jaguar, Land Rover and Range Rover vehicles.</div>
+      <p class="lede">Four years at JLR, from DevSecOps pipelines to R&amp;D prototypes to leading development of the In-Vehicle Health app in Kotlin and Jetpack Compose. First-Class BSc in Software Engineering from the University of Warwick.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See selected work</a>
+        <a class="btn" href="#play">▶ Play LingoLuck</a>
+      </div>
+    </div>
+    <figure class="hand" aria-label="Career hand: DevSecOps Engineer from 2022, Software Engineer in the Innovations team in 2024, Android Engineer from 2024 to now, and a First-Class BSc from Warwick.">
+      <div class="hand-top"><span>MI MANO</span><span>JLR · 2022 to now</span></div>
+      <div class="fan">
+        <div class="hc" style="--r:-12deg;--y:18px"><span class="hc-cat">JLR</span><span class="hc-role">DevSec<wbr>Ops</span><span class="hc-sub">Engineer</span><span class="hc-yr">2022</span></div>
+        <div class="hc gold" style="--r:-4deg;--y:4px"><span class="hc-cat">JLR</span><span class="hc-role long">Software Engineer</span><span class="hc-sub">Innovations</span><span class="hc-yr">2024</span></div>
+        <div class="hc pink" style="--r:4deg;--y:4px"><span class="hc-cat">JLR</span><span class="hc-role">Android Engineer</span><span class="hc-sub">In-Vehicle Health</span><span class="hc-yr">NOW</span></div>
+        <div class="hc edu" style="--r:12deg;--y:18px"><span class="hc-cat">WARWICK</span><span class="hc-role">BSc</span><span class="hc-sub">First-Class Hons</span><span class="hc-yr">1ST</span></div>
+      </div>
+      <div class="hand-score"><span><b>4 YRS</b> at Jaguar Land Rover</span><span class="now">NOW: ANDROID ENGINEER</span></div>
+    </figure>
+  </header>
+
+  <section id="play" aria-labelledby="play-h">
+    <div class="sec-head">
+      <h2 id="play-h">Play LingoLuck</h2>
+      <span class="label">Browser port of my Android game</span>
+    </div>
+    <p class="play-intro">This runs the same blackjack and translation rules as the Kotlin app, ported to JavaScript: the card values, the accent-folding answer checker and the dealer logic. Pick a bet, deal, and translate your cards.</p>
+    <div class="ll-g" id="ll" role="region" aria-labelledby="ll-title">
+    <div class="ll-top">
+      <div class="ll-logo" id="ll-title">LINGO<span>LUCK</span></div>
+      <div class="ll-stats"><span>FICHAS <b id="ll-fichas">100</b></span><span>BET <b id="ll-betv">10</b></span></div>
+    </div>
+    <div class="ll-row">
+      <div class="ll-lab"><span>CRUPIER</span><span>SCORE <b id="ll-ds">0</b></span></div>
+      <div class="ll-cards" id="ll-dealer" aria-label="Dealer's cards"></div>
+    </div>
+    <div class="ll-row">
+      <div class="ll-lab"><span>TÚ</span><span>SCORE <b id="ll-ps">0</b></span></div>
+      <div class="ll-cards" id="ll-player" aria-label="Your cards"></div>
+    </div>
+    <div class="ll-panel">
+      <div class="ll-msg" id="ll-msg" aria-live="polite"></div>
+      <div class="ll-acts" id="ll-bet">
+        <button class="ll-b gold" type="button" data-bet="5">5</button>
+        <button class="ll-b gold" type="button" data-bet="10" aria-pressed="true">10</button>
+        <button class="ll-b gold" type="button" data-bet="25">25</button>
+        <button class="ll-b" type="button" id="ll-deal">REPARTIR</button>
+      </div>
+      <form class="ll-acts" id="ll-tr" hidden autocomplete="off">
+        <label for="ll-ans" class="ll-strikes" id="ll-strikes" style="width:100%"></label>
+        <input class="ll-in" id="ll-ans" type="text" spellcheck="false" autocapitalize="off" placeholder="English translation">
+        <button class="ll-b" type="submit">OK</button>
+        <button class="ll-b alt" type="button" id="ll-skip">SALTAR</button>
+      </form>
+      <div class="ll-acts" id="ll-turn" hidden>
+        <button class="ll-b" type="button" id="ll-hit">PEDIR</button>
+        <button class="ll-b alt" type="button" id="ll-stand">QUEDARME</button>
+      </div>
+      <div class="ll-acts" id="ll-res" hidden>
+        <button class="ll-b" type="button" id="ll-again">OTRA RONDA</button>
+      </div>
+    </div>
+    <details class="ll-rules"><summary>HOW TO PLAY</summary>
+      <ul>
+        <li>Every card is a Spanish word. Translate it to English to make it count toward your hand.</li>
+        <li>Verbs are worth 10. Connectors are worth 11 but drop to 1 if you'd go over 21. Other words are worth 2 to 10 depending on type.</li>
+        <li>A one-letter typo counts as CLOSE: the card scores, but each CLOSE takes 20% off your winnings.</li>
+        <li>Three wrong answers or SALTAR and the card scores nothing. Doing that on a card you asked for ends your turn.</li>
+        <li>The dealer draws to 17. A two-card 21 pays 3:2.</li>
+      </ul>
+    </details>
+    <p class="ll-foot">A cut-down web port of LingoLuck with blackjack and translation from the first 200 words. The Android app adds levels, boss fights, busking, SM-2 weighted draws, boosts and saved progress.</p>
+  </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 id="work-h">Selected work</h2>
+      <span class="label">2022 to now</span>
+    </div>
+    <div class="work">
+      <article class="job">
+        <div class="meta"><span class="label">Jaguar Land Rover</span><span class="yr">Aug 2024 to present</span></div>
+        <div>
+          <h3>In-Vehicle Health app</h3>
+          <p>I lead development of the app drivers use to check their vehicle's condition, shipped across the Jaguar, Land Rover and Range Rover ranges.</p>
+          <ul>
+            <li>Kotlin and Jetpack Compose, structured with MVVM and Clean Architecture.</li>
+            <li>Integrates vehicle systems over REST, with async data handled through Coroutines and Flow.</li>
+            <li>Tested with JUnit, MockK, Robolectric and Espresso, plus instrumented tests on device.</li>
+            <li>Mentor teammates on ViewModel logic and turning Jira requirements into clean code.</li>
+          </ul>
+          <div class="stack"><span>Kotlin</span><span>Compose</span><span>Hilt</span><span>StateFlow</span><span>Espresso</span></div>
+        </div>
+        <div class="figure"><strong>~40%</strong><span>more story points per sprint after I ran a team-wide workshop on AI-assisted development with Amazon Q Dev.</span></div>
+      </article>
+
+      <article class="job">
+        <div class="meta"><span class="label">Personal project</span><span class="yr">Android</span></div>
+        <div>
+          <h3>LingoLuck</h3>
+          <p>A Spanish vocabulary game played as blackjack. Every card is a word, and you have to translate it before it counts toward your hand. Its category sets its value: verbs are worth 10, connectors play like aces. A single-Activity app of 8,186 lines of Kotlin with a pixel-art Compose UI.</p>
+          <ul>
+            <li>Five levels of 100 words, each ending in a boss fight. Go bust and you busk in the street to earn your fichas back.</li>
+            <li>SM-2 inspired scoring, clamped between 1.3 and 2.5, weights card draws toward words the player struggles with.</li>
+            <li>Answer checking folds accents, accepts one-letter typos as CLOSE and trims 20% off the payout for each.</li>
+            <li>Room database at schema version 3 with migrations and idempotent seeding, so progress is never overwritten.</li>
+            <li>Fichas, coronas and boosts live in an AES-256, Keystore-backed store with lock-guarded atomic updates.</li>
+            <li>Built with Claude Code, guided by a CLAUDE.md that documents the architecture and game rules.</li>
+          </ul>
+          <div class="stack"><span>Compose</span><span>Room</span><span>Coroutines</span><span>Keystore</span><span>JUnit</span><span>minSdk 26</span></div>
+          <a class="btn primary" href="#play" style="margin-top:18px">▶ Play LingoLuck above</a>
+        </div>
+        <div class="figure"><strong>42</strong><span>JUnit tests covering the answer validator alone.</span></div>
+      </article>
+
+      <article class="job">
+        <div class="meta"><span class="label">Jaguar Land Rover</span><span class="yr">Work-based project</span></div>
+        <div>
+          <h3>Pivi Pro service booking</h3>
+          <p>A high-fidelity prototype for the Pivi Pro infotainment system that lets drivers schedule maintenance from inside the car. Built with MVVM and refined through user-centred design evaluations.</p>
+          <div class="stack"><span>MVVM</span><span>Prototyping</span><span>UX evaluation</span></div>
+        </div>
+        <div class="figure"><strong>In-car</strong><span>booking flow designed for a moving, glanceable context.</span></div>
+      </article>
+
+      <article class="job">
+        <div class="meta"><span class="label">Jaguar Land Rover</span><span class="yr">Sep 2022 to Aug 2024</span></div>
+        <div>
+          <h3>Pipelines and automation</h3>
+          <p>As a DevSecOps engineer, then in the Innovations team, I made delivery faster and more reliable.</p>
+          <ul>
+            <li>CI/CD pipelines for Node-RED applications, moving R&amp;D prototypes to delivery sooner.</li>
+            <li>Python automation for Jira and Atlassian tools, plus custom REST integrations and quality gates.</li>
+            <li>Prototyped and validated emerging automotive features.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>CI/CD</span><span>REST</span><span>Atlassian</span></div>
+        </div>
+        <div class="figure"><strong>3 roles</strong><span>DevSecOps, Innovations and Android, all at JLR.</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head"><h2 id="about-h">About</h2></div>
+    <div class="about">
+      <div>
+        <p>I'm an Android engineer based in Manchester. I joined Jaguar Land Rover in 2022, writing automation and pipelines, and now lead development of the In-Vehicle Health app.</p>
+        <p>I care about clean architecture, thorough tests and tools that make a whole team faster. That's why I ran the Amazon Q Dev workshop, and why I use Claude Code with documented architecture so AI-assisted changes stay consistent.</p>
+        <p>I graduated with a First-Class BSc (Hons) in DTS Software Engineering from the University of Warwick.</p>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="spec">
+          <tbody>
+            <tr><th scope="row">Languages</th><td>Kotlin, Java, Python, SQL</td></tr>
+            <tr><th scope="row">Android</th><td>Jetpack Compose, MVVM, Clean Architecture, Hilt, Coroutines, Flow, Room</td></tr>
+            <tr><th scope="row">Testing</th><td>JUnit, MockK, Robolectric, Espresso</td></tr>
+            <tr><th scope="row">Integration</th><td>REST APIs, async data, vehicle systems</td></tr>
+            <tr><th scope="row">AI tooling</th><td>Claude Code, Amazon Q Dev, generative AI integration</td></tr>
+            <tr><th scope="row">DevSecOps</th><td>CI/CD, Jira and Atlassian automation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="contact">
+      <span class="label">Contact</span>
+      <h2 id="contact-h">Let's build something people use on the move.</h2>
+      <div class="email">
+        <code id="addr">max@pokorny.org.uk</code>
+        <button class="btn" id="copy" type="button">Copy email</button>
+        <a class="btn primary" href="mailto:max@pokorny.org.uk">Write to me</a>
+      </div>
+      <div class="links">
+        <a href="https://linkedin.com/in/max-pokorny" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Max Pokorny</span><span>Manchester, UK</span></footer>
+
+<script>
+(function(){
+  /* ---------- Copy email ---------- */
+  const copy=document.getElementById('copy'),addr=document.getElementById('addr');
+  copy.addEventListener('click',()=>{
+    const done=()=>{copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy email',1800);};
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(addr);const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Selected, press copy';};
+    try{navigator.clipboard.writeText(addr.textContent).then(done,fallback);}catch(e){fallback();}
+  });
+})();
+</script>
+
+<style>
+/* LingoLuck web: a single-theme pixel world taken from the app's own Color.kt */
+.ll-ov{position:fixed;inset:0;z-index:50;background:rgba(5,6,14,.82);display:flex;align-items:center;justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.ll-g{--bg:#1A1A2E;--sf:#16213E;--sv:#1E2A45;--gold:#D4A017;--pur:#533483;--pink:#E94560;--fg:#FFFFFF;--dim:#BBBBCC;--ok:#4CC38A;
+  --px:"Press Start 2P",ui-monospace,monospace;
+  width:min(760px,100%);max-height:100%;overflow:auto;background:var(--bg);color:var(--fg);border:4px solid var(--pur);box-shadow:8px 8px 0 #000;
+  padding:18px;display:flex;flex-direction:column;gap:14px;font:14px/1.5 var(--mono)}
+.ll-g *{box-sizing:border-box}
+.ll-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ll-logo{font:400 clamp(14px,3vw,20px)/1 var(--px);color:var(--pink);text-shadow:3px 3px 0 #000}
+.ll-logo span{color:var(--gold)}
+.ll-stats{display:flex;gap:14px;align-items:center;font:400 10px/1.4 var(--px);color:var(--dim)}
+.ll-stats b{color:var(--gold);font-weight:400}
+.ll-x{font:400 12px/1 var(--px);background:transparent;color:var(--dim);border:2px solid var(--dim);padding:8px 10px;cursor:pointer}
+.ll-row{display:flex;flex-direction:column;gap:8px}
+.ll-lab{display:flex;justify-content:space-between;font:400 9px/1.4 var(--px);color:var(--dim)}
+.ll-lab b{color:var(--fg);font-weight:400}
+.ll-cards{display:flex;gap:10px;flex-wrap:wrap;min-height:128px}
+.ll-c{position:relative;width:92px;height:128px;background:var(--sf);border:3px solid var(--pur);box-shadow:4px 4px 0 #000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;text-align:center}
+.ll-c .cat{position:absolute;top:6px;left:6px;font:400 6px/1 var(--px);color:var(--dim)}
+.ll-c .val{position:absolute;bottom:6px;right:6px;font:400 11px/1 var(--px);color:var(--gold)}
+.ll-c .es{font:400 9px/1.4 var(--px);overflow-wrap:anywhere}
+.ll-c .en{font:500 11px/1.2 var(--mono);color:var(--dim);overflow-wrap:anywhere}
+.ll-c.cur{border-color:var(--pink)}
+.ll-c.PERFECT{border-color:var(--ok)}.ll-c.PERFECT .en{color:var(--ok)}
+.ll-c.CLOSE{border-color:var(--gold)}.ll-c.CLOSE .en{color:var(--gold)}
+.ll-c.MISS,.ll-c.SKIPPED{opacity:.5}.ll-c.MISS .val,.ll-c.SKIPPED .val{text-decoration:line-through}
+.ll-c.back{background:repeating-linear-gradient(45deg,var(--pur) 0 6px,var(--sf) 6px 12px)}
+.ll-c.shake{animation:llshake .45s}
+@keyframes llshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.ll-c.shake{animation:none}}
+.ll-panel{background:var(--sv);border:2px solid #000;padding:14px;display:flex;flex-direction:column;gap:12px}
+.ll-msg{font:400 10px/1.7 var(--px);color:var(--fg);min-height:1.7em}
+.ll-msg .ok{color:var(--ok)}.ll-msg .gold{color:var(--gold)}.ll-msg .bad{color:var(--pink)}
+.ll-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ll-b{font:400 11px/1 var(--px);padding:12px 14px;border:2px solid var(--pink);background:var(--bg);color:var(--pink);box-shadow:3px 3px 0 #000;cursor:pointer}
+.ll-b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.ll-b.alt{border-color:var(--dim);color:var(--dim)}
+.ll-b.gold{border-color:var(--gold);color:var(--gold)}
+.ll-b[aria-pressed="true"]{background:var(--gold);color:#000;border-color:var(--gold)}
+.ll-b:disabled{opacity:.35;cursor:not-allowed}
+.ll-g button:focus-visible,.ll-g input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ll-in{flex:1;min-width:0;font:500 16px/1.2 var(--mono);padding:11px 12px;background:var(--bg);color:var(--fg);border:2px solid var(--dim)}
+.ll-strikes{font:400 9px/1 var(--px);color:var(--pink)}
+.ll-foot{font-size:12px;color:var(--dim);margin:0}
+.ll-rules{font-size:12px;color:var(--dim);margin:0}
+.ll-rules summary{cursor:pointer;font:400 9px/1.6 var(--px);color:var(--fg)}
+.ll-rules ul{margin:8px 0 0;padding-left:18px}
+@media (max-width:520px){.ll-g{padding:12px}.ll-c{width:76px;height:108px}.ll-cards{min-height:108px;gap:8px}.ll-c .es{font-size:8px}}
+.ll-g{width:100%;max-height:none;overflow:visible}
+.play-intro{color:var(--muted);max-width:68ch;margin:-12px 0 24px}
+section{scroll-margin-top:72px}
+.ll-ov[hidden],.ll-g [hidden]{display:none!important}
+</style>
+
+<script>
+(function(){
+const W=[[1,"de","of",["of","from"],"PRE"],[2,"la","the",["the","singular feminine"],"ART"],[3,"que","that",["that","which","who","than"],"CON"],[4,"el","the",["the","singular masculine"],"ART"],[5,"y","and",["and"],"CON"],[6,"en","in",["in","on","at"],"PRE"],[7,"a","to",["to","at"],"PRE"],[8,"los","the",["the","plural masculine"],"ART"],[9,"del","of the",["of the","from the"],"PRE"],[10,"se","itself",["itself","himself","herself","themselves","each other"],"PRO"],[11,"las","the",["the","plural feminine"],"ART"],[12,"por","for",["for","by","through"],"PRE"],[13,"un","a",["a","an","one"],"ART"],[14,"con","with",["with"],"PRE"],[15,"para","for",["for","to","in order to"],"PRE"],[16,"no","no",["no","not"],"ADV"],[17,"una","a",["a","an","one"],"ART"],[18,"es","is",["is","he is","she is","it is"],"VER"],[19,"su","his/her/its",["his","her","its","their","your"],"ADJ"],[20,"al","to the",["to the","at the"],"PRE"],[21,"lo","it",["it","him"],"PRO"],[22,"como","like",["like","as","how"],"CON"],[23,"más","more",["more"],"ADV"],[24,"o","or",["or"],"CON"],[25,"este","this",["this","this one"],"PRO"],[26,"pero","but",["but"],"CON"],[27,"sus","his/her/their",["his","her","their","your"],"ADJ"],[28,"esta","this",["this","this one"],"PRO"],[29,"si","if",["if"],"CON"],[30,"ha","has",["has","he has","she has","it has"],"VER"],[31,"me","me",["me","myself"],"PRO"],[32,"ya","already",["already","now","yet"],"ADV"],[33,"le","him/her",["him","her","you"],"PRO"],[34,"son","are",["are","they are"],"VER"],[35,"sobre","about",["about","on","over"],"PRE"],[36,"entre","between",["between","among"],"PRE"],[37,"ser","to be",["to be","being"],"VER"],[38,"fue","was",["was","he was","she was","it was","went"],"VER"],[39,"sin","without",["without"],"PRE"],[40,"todo","all",["all","everything","whole"],"PRO"],[41,"también","also",["also","too"],"ADV"],[42,"desde","from",["from","since"],"PRE"],[43,"cuando","when",["when"],"CON"],[44,"muy","very",["very"],"ADV"],[45,"años","years",["years"],"NOU"],[46,"está","is",["is","he is","she is","it is"],"VER"],[47,"todos","all",["all","everyone"],"PRO"],[48,"hay","there is",["there is","there are"],"VER"],[49,"tiene","has",["has","he has","she has","it has"],"VER"],[50,"nos","us",["us","ourselves"],"PRO"],[51,"porque","because",["because"],"CON"],[52,"dos","two",["two"],"ADJ"],[53,"hasta","until",["until","even","up to"],"PRE"],[54,"donde","where",["where"],"ADV"],[55,"parte","part",["part","piece"],"NOU"],[56,"así","like this",["like this","so","thus"],"ADV"],[57,"han","have",["have","they have"],"VER"],[58,"puede","can",["can","he can","she can","it can"],"VER"],[59,"mi","my",["my"],"ADJ"],[60,"año","year",["year"],"NOU"],[61,"cada","each",["each","every"],"ADJ"],[62,"uno","one",["one"],"PRO"],[63,"vez","time",["time","instance"],"NOU"],[64,"bien","well",["well","good"],"ADV"],[65,"hace","does/makes",["does","makes","ago"],"VER"],[66,"trabajo","work",["work","job"],"NOU"],[67,"nacional","national",["national"],"ADJ"],[68,"estado","state",["state","been"],"NOU"],[69,"otros","others",["others","other"],"PRO"],[70,"gobierno","government",["government"],"NOU"],[71,"eso","that",["that"],"PRO"],[72,"tiempo","time",["time","weather"],"NOU"],[73,"además","besides",["besides","furthermore","in addition"],"ADV"],[74,"mismo","same",["same","himself"],"ADJ"],[75,"ese","that",["that","that one"],"PRO"],[76,"hacer","to do/make",["to do","to make"],"VER"],[77,"país","country",["country"],"NOU"],[78,"yo","I",["I"],"PRO"],[79,"te","you",["you","yourself"],"PRO"],[80,"día","day",["day"],"NOU"],[81,"vida","life",["life"],"NOU"],[82,"esto","this",["this"],"PRO"],[83,"sólo","only",["only","just"],"ADV"],[84,"ni","nor",["nor","neither"],"CON"],[85,"otro","other",["other","another"],"ADJ"],[86,"hoy","today",["today"],"ADV"],[87,"era","was",["was","he was","she was","it was"],"VER"],[88,"caso","case",["case"],"NOU"],[89,"les","them",["them","to them"],"PRO"],[90,"durante","during",["during"],"PRE"],[91,"tanto","so much",["so much","as much"],"ADV"],[92,"forma","form",["form","shape","way"],"NOU"],[93,"estos","these",["these"],"PRO"],[94,"personas","people",["people","persons"],"NOU"],[95,"ahora","now",["now"],"ADV"],[96,"están","are",["are","they are"],"VER"],[97,"mejor","better",["better","best"],"ADJ"],[98,"lugar","place",["place"],"NOU"],[99,"qué","what",["what","which","how"],"PRO"],[100,"quien","who",["who","whom"],"PRO"],[101,"cual","which",["which","who"],"PRO"],[102,"esa","that",["that","that one"],"PRO"],[103,"ciudad","city",["city"],"NOU"],[104,"general","general",["general"],"ADJ"],[105,"mundo","world",["world"],"NOU"],[106,"siempre","always",["always"],"ADV"],[107,"menos","less",["less","fewer","minus"],"ADV"],[108,"desarrollo","development",["development"],"NOU"],[109,"contra","against",["against"],"PRE"],[110,"cuenta","account",["account","bill","count"],"NOU"],[111,"tres","three",["three"],"ADJ"],[112,"ver","to see",["to see","seeing"],"VER"],[113,"más","more",["more"],"ADV"],[114,"mayor","greater",["greater","older","largest"],"ADJ"],[115,"otra","other",["other","another"],"ADJ"],[116,"mucho","much",["much","a lot"],"ADV"],[117,"dijo","said",["said","he said","she said"],"VER"],[118,"tienen","have",["have","they have"],"VER"],[119,"sido","been",["been"],"VER"],[120,"presidente","president",["president"],"NOU"],[121,"ante","before",["before","in front of"],"PRE"],[122,"según","according to",["according to","depending on"],"PRE"],[123,"tener","to have",["to have","having"],"VER"],[124,"primera","first",["first"],"ADJ"],[125,"sea","is/be",["is","be","might be"],"VER"],[126,"debe","must",["must","owes","should"],"VER"],[127,"después","after",["after","later"],"ADV"],[128,"aunque","although",["although","even though"],"CON"],[129,"ley","law",["law"],"NOU"],[130,"sistema","system",["system"],"NOU"],[131,"manera","way",["way","manner"],"NOU"],[132,"solo","alone/only",["alone","only"],"ADJ"],[133,"poder","to be able to",["to be able to","power","can"],"VER"],[134,"nuevo","new",["new"],"ADJ"],[135,"ellos","they",["they","them"],"PRO"],[136,"todas","all",["all","every"],"PRO"],[137,"social","social",["social"],"ADJ"],[138,"información","information",["information"],"NOU"],[139,"momento","moment",["moment","time"],"NOU"],[140,"sino","but rather",["but rather","except","if not"],"CON"],[141,"nuestro","our",["our","ours"],"ADJ"],[142,"otras","others",["others","other"],"ADJ"],[143,"antes","before",["before","earlier"],"ADV"],[144,"luego","later",["later","then"],"ADV"],[145,"estas","these",["these"],"PRO"],[146,"tu","your",["your"],"ADJ"],[147,"algo","something",["something","somewhat"],"PRO"],[148,"había","there was",["there was","there were","had"],"VER"],[149,"días","days",["days"],"NOU"],[150,"nuestra","our",["our","ours"],"ADJ"],[151,"primer","first",["first"],"ADJ"],[152,"nada","nothing",["nothing","anything"],"PRO"],[153,"hecho","fact/done",["fact","done","made"],"NOU"],[154,"poco","little",["little","a little","few"],"ADV"],[155,"pueden","can",["can","they can"],"VER"],[156,"proyecto","project",["project","plan"],"NOU"],[157,"será","will be",["will be","he will be","it will be"],"VER"],[158,"va","goes",["goes","he goes","she goes","it goes"],"VER"],[159,"grupo","group",["group"],"NOU"],[160,"fueron","were/went",["were","they were","went","they went"],"VER"],[161,"través","through",["through","across"],"PRE"],[162,"algunos","some",["some"],"PRO"],[163,"tan","so",["so","as"],"ADV"],[164,"tipo","type",["type","kind","guy"],"NOU"],[165,"medio","half/middle",["half","middle","medium"],"NOU"],[166,"gente","people",["people"],"NOU"],[167,"decir","to say",["to say","to tell"],"VER"],[168,"equipo","team",["team","equipment"],"NOU"],[169,"nueva","new",["new"],"ADJ"],[170,"importante","important",["important"],"ADJ"],[171,"san","saint",["saint"],"NOU"],[172,"toda","all",["all","whole"],"PRO"],[173,"mientras","while",["while","meanwhile"],"CON"],[174,"pues","well",["well","then","since"],"CON"],[175,"centro","center",["center","downtown"],"NOU"],[176,"acuerdo","agreement",["agreement","accord"],"NOU"],[177,"programa","program",["program"],"NOU"],[178,"salud","health",["health"],"NOU"],[179,"pasado","past",["past","last"],"ADJ"],[180,"empresa","company",["company","business"],"NOU"],[181,"muchos","many",["many","a lot"],"ADJ"],[182,"fin","end",["end"],"NOU"],[183,"dentro","inside",["inside","within"],"ADV"],[184,"nivel","level",["level"],"NOU"],[185,"partido","party/game",["party","game","match"],"NOU"],[186,"servicios","services",["services"],"NOU"],[187,"casa","house",["house","home"],"NOU"],[188,"educación","education",["education"],"NOU"],[189,"servicio","service",["service"],"NOU"],[190,"seguridad","security",["security","safety"],"NOU"],[191,"proceso","process",["process"],"NOU"],[192,"horas","hours",["hours"],"NOU"],[193,"él","he",["he","him"],"PRO"],[194,"política","politics",["politics","policy"],"NOU"],[195,"tal","such",["such","so"],"ADJ"],[196,"artículo","article",["article"],"NOU"],[197,"universidad","university",["university","college"],"NOU"],[198,"historia","history",["history","story"],"NOU"],[199,"cosas","things",["things"],"NOU"],[200,"cualquier","any",["any","whatever"],"ADJ"]];
+const CAT={NOU:'NOUN',VER:'VERB',ADJ:'ADJECTIVE',CON:'CONNECTOR',ART:'ARTICLE',PRO:'PRONOUN',PRE:'PREPOSITION',ADV:'ADVERB'};
+const words=W.map(([id,es,en,acc,c])=>({id,es,en,acc,cat:c}));
+
+/* ---- ported from TranslationValidator.kt ---- */
+const normalize=s=>{s=s.trim().toLowerCase();if(s.startsWith('to '))s=s.slice(3);return s.replace(/[.,!?;:']+$/,'');};
+const fold=s=>s.replace(/á/g,'a').replace(/é/g,'e').replace(/í/g,'i').replace(/ó/g,'o').replace(/ú/g,'u').replace(/ñ/g,'n');
+function lev(a,b){if(a===b)return 0;if(Math.abs(a.length-b.length)>1)return 2;
+  const d=[...Array(a.length+1)].map((_,i)=>[...Array(b.length+1)].map((_,j)=>i===0?j:i));
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+    d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]:1+Math.min(d[i-1][j-1],d[i-1][j],d[i][j-1]);
+  return d[a.length][b.length];}
+function validate(input,w){const fi=fold(normalize(input));
+  for(const a of w.acc)if(fi===fold(normalize(a)))return 'PERFECT';
+  for(const a of w.acc)if(lev(fi,fold(normalize(a)))===1)return 'CLOSE';
+  return 'MISS';}
+
+/* ---- ported from BlackjackGameViewModel.kt ---- */
+function cardValue(w){switch(w.cat){
+  case 'VER':return 10; case 'CON':return 11;
+  case 'NOU':case 'ADJ':return 2+(w.id%9);
+  case 'PRO':return 3+(w.id%5); case 'ADV':return 4+(w.id%5);
+  default:return 2+(w.id%4);}}
+const counts=c=>c.res!=='MISS'&&c.res!=='SKIPPED';
+function score(cards,all){let t=0,n=0;for(const c of cards){if(!(all||c.flip)||!counts(c))continue;t+=c.v;if(c.w.cat==='CON')n++;}
+  while(t>21&&n>0){t-=10;n--;}return t;}
+const INITIAL=2,MAX_FAILS=3;
+
+const $=id=>document.getElementById(id);
+const ov=$('ll'),msg=$('ll-msg'),ans=$('ll-ans');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S={fichas:100,bet:10,phase:'BET',player:[],dealer:[],pend:-1,close:0,used:new Set(),busy:false};
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,150):ms));
+
+function draw(){let w,tries=0;do{w=words[Math.floor(Math.random()*words.length)];}while(S.used.has(w.id)&&tries++<500);
+  S.used.add(w.id);return {w,v:cardValue(w),flip:false,res:'PENDING',fails:0};}
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function cardHTML(c,i,isPlayer){
+  if(!isPlayer&&!c.flip)return '<div class="ll-c back" aria-label="Face-down card"></div>';
+  const cls=['ll-c',c.res!=='PENDING'?c.res:'',isPlayer&&i===S.pend&&S.phase==='TR'?'cur':''].join(' ');
+  const en=c.flip?esc(c.w.en):'?';
+  const val=c.flip?c.v:'';
+  return `<div class="${cls}" data-i="${i}"><span class="cat">${CAT[c.w.cat]}</span><span class="es">${esc(c.w.es)}</span><span class="en">${en}</span><span class="val">${val}</span></div>`;}
+function render(){
+  $('ll-fichas').textContent=S.fichas;$('ll-betv').textContent=S.bet;
+  $('ll-dealer').innerHTML=S.dealer.map((c,i)=>cardHTML(c,i,false)).join('');
+  $('ll-player').innerHTML=S.player.map((c,i)=>cardHTML(c,i,true)).join('');
+  $('ll-ds').textContent=score(S.dealer);$('ll-ps').textContent=score(S.player);
+  $('ll-bet').hidden=S.phase!=='BET';$('ll-tr').hidden=S.phase!=='TR';
+  $('ll-turn').hidden=S.phase!=='TURN';$('ll-res').hidden=S.phase!=='RES';
+  document.querySelectorAll('[data-bet]').forEach(b=>{const v=+b.dataset.bet;b.setAttribute('aria-pressed',String(v===S.bet));b.disabled=v>S.fichas;});
+  if(S.phase==='TR'){const c=S.player[S.pend];$('ll-strikes').textContent=`TRANSLATE "${c.w.es.toUpperCase()}"`+(c.fails?`  ·  ${c.fails}/${MAX_FAILS} WRONG`:'');}
+}
+function say(h){msg.innerHTML=h;}
+
+function deal(){
+  if(S.bet>S.fichas)S.bet=[25,10,5].find(b=>b<=S.fichas)||S.fichas;
+  S.fichas-=S.bet;S.used=new Set();S.close=0;
+  const d=[draw(),draw(),draw(),draw()];
+  S.player=[d[0],d[2]];S.dealer=[d[1],d[3]];S.dealer[0].flip=true;
+  S.phase='TR';S.pend=0;say('Translate each card to play it.');render();ans.value='';ans.focus();}
+
+function submit(e){e.preventDefault();if(S.phase!=='TR'||S.busy)return;
+  const a=ans.value;if(!a.trim()){ans.focus();return;}
+  const c=S.player[S.pend],r=validate(a,c.w);
+  if(r==='MISS'){c.fails++;
+    if(c.fails>=MAX_FAILS){say(`<span class="bad">FALLO.</span> "${esc(c.w.es)}" means "${esc(c.w.en)}". No score.`);return resolve(S.pend,'MISS');}
+    say(`<span class="bad">Not quite.</span> Try again.`);render();
+    const el=$('ll-player').querySelector(`[data-i="${S.pend}"]`);if(el){el.classList.add('shake');}
+    ans.select();return;}
+  say(r==='PERFECT'?`<span class="ok">¡PERFECTO!</span> +${c.v}`:`<span class="gold">CASI.</span> "${esc(c.w.en)}". Counts, but −20% winnings.`);
+  resolve(S.pend,r);}
+function skip(){if(S.phase!=='TR'||S.busy)return;const c=S.player[S.pend];
+  say(`SALTAR. "${esc(c.w.es)}" means "${esc(c.w.en)}".`);resolve(S.pend,'SKIPPED');}
+
+function resolve(i,r){const c=S.player[i];c.flip=true;c.res=r;if(r==='CLOSE')S.close++;
+  const sc=score(S.player);
+  if(sc>21){S.dealer.forEach(d=>d.flip=true);return finish(false,false,'BUST');}
+  if(i>=INITIAL&&(r==='SKIPPED'||r==='MISS')){render();return dealerTurn();}
+  const next=S.player.findIndex(p=>!p.flip);
+  if(next!==-1){S.pend=next;render();ans.value='';ans.focus();return;}
+  if(S.player.length===2&&sc===21){
+    const dfull=score(S.dealer,true);S.dealer.forEach(d=>d.flip=true);
+    if(dfull===21)return finish(null,false,'Both on 21. Push.');
+    return finish(true,true,'NATURAL BLACKJACK!');}
+  if(sc===21){render();return dealerTurn();}
+  S.phase='TURN';render();$('ll-hit').focus();}
+
+function hit(){if(S.phase!=='TURN')return;S.player.push(draw());S.pend=S.player.length-1;S.phase='TR';
+  say('New card. Translate it.');render();ans.value='';ans.focus();}
+
+async function dealerTurn(){S.phase='DEALER';S.busy=true;render();
+  for(const c of S.dealer)if(!c.flip){await wait(700);c.flip=true;c.res='D';render();}
+  while(score(S.dealer)<17){await wait(700);const n=draw();n.flip=true;n.res='D';S.dealer.push(n);render();}
+  S.busy=false;
+  const p=score(S.player),d=score(S.dealer);
+  if(p<=21&&p===d)return finish(null,false,`${p} each. Push.`);
+  const win=p>21?false:d>21?true:p>d;
+  finish(win,false,d>21?`Dealer busts on ${d}.`:`${p} vs ${d}.`);}
+
+function finish(win,natural,why){
+  S.dealer.forEach(c=>{c.flip=true;if(c.res==='PENDING')c.res='D';});
+  const pen=Math.floor(S.bet*0.2*S.close);
+  let change;
+  if(win===null)change=0;
+  else if(win)change=Math.max(1,(natural?Math.floor(S.bet*1.5):S.bet)-pen);
+  else change=-S.bet;
+  S.fichas+=S.bet+change;S.phase='RES';S.pend=-1;
+  let out=win===null?`<span class="gold">${why}</span> Bet returned.`
+    :win?`<span class="ok">${why} YOU WIN +${change}</span>`+(pen?` (CLOSE penalty −${pen})`:'')
+    :`<span class="bad">${why==='BUST'?'BUST!':why} YOU LOSE −${S.bet}</span>`;
+  if(S.fichas<=0){S.fichas=100;out+=` Out of fichas. You busk in the plaza and earn 100 back.`;}
+  say(out);render();$('ll-again').focus();}
+
+function reset(){S.phase='BET';S.player=[];S.dealer=[];say('Pick a bet and deal.');render();}
+
+document.querySelectorAll('[data-bet]').forEach(b=>b.addEventListener('click',()=>{S.bet=+b.dataset.bet;render();}));
+$('ll-deal').addEventListener('click',deal);
+$('ll-tr').addEventListener('submit',submit);
+$('ll-skip').addEventListener('click',skip);
+$('ll-hit').addEventListener('click',hit);
+$('ll-stand').addEventListener('click',()=>{if(S.phase==='TURN')dealerTurn();});
+$('ll-again').addEventListener('click',reset);
+reset();
+})();
+</script>
+</body>
+</html>
